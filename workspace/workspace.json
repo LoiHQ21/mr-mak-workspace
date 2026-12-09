@@ -1,6 +1,34 @@
 {
   "entities": [
     {
+      "id": "own-app",
+      "title": "Own App",
+      "description": "The fork of this workspace into an own app for game and 3D projects: roadmap, how the project board works, and the record of every decision.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "folder": "2026-12-09_own-app",
+      "steps": [
+        {
+          "name": "Roadmap",
+          "path": "roadmap.card.json",
+          "viewer": "card"
+        },
+        {
+          "name": "How the board works",
+          "path": "project-board.md"
+        },
+        {
+          "name": "Decisions",
+          "path": "decisions.md"
+        }
+      ],
+      "status": "active",
+      "pinned": true,
+      "defaultStep": 0
+    },
+    {
       "id": "my-dream-game",
       "title": "My Dream Game",
       "description": "Mr. Mak 64: a small Sky Islands adventure, with character studies, world layouts and a development board.",

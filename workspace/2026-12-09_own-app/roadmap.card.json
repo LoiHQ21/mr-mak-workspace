@@ -1,0 +1,83 @@
+{
+  "format": "mrmak-card",
+  "version": 1,
+  "template": "board",
+  "title": "Own app roadmap",
+  "summary": "From a fork of Mr. Mak Workspace to an own Windows desktop app for running game and 3D projects from start to end. The reasons behind each choice are in the **Decisions** tab.",
+  "stages": [
+    {
+      "id": "later",
+      "name": "Later"
+    },
+    {
+      "id": "next",
+      "name": "Next"
+    },
+    {
+      "id": "now",
+      "name": "Now"
+    },
+    {
+      "id": "shipped",
+      "name": "Shipped"
+    }
+  ],
+  "items": [
+    {
+      "id": "project-board",
+      "title": "Project board with a chat per task",
+      "body": "A third card view with stages and tasks. A task starts a Claude Code or Codex chat in a chosen project folder and shows that chat's state. See the **How the board works** tab.",
+      "status": "done",
+      "stage": "shipped"
+    },
+    {
+      "id": "browser-preview",
+      "title": "Browser preview launcher",
+      "body": "`npm run desktop:browser` opens Workspace and Chats in the default browser, so a source change can be tried without the Rust toolchain.",
+      "status": "done",
+      "stage": "shipped"
+    },
+    {
+      "id": "windows-check",
+      "title": "Confirm Start chat on Windows with a real agent",
+      "body": "The board is confirmed visible in the browser preview on Windows. Still to confirm: Start chat with a signed-in Claude Code or Codex, and the task changing to Ready for review when the agent reports back.",
+      "status": "in-progress",
+      "stage": "now"
+    },
+    {
+      "id": "review-gate",
+      "title": "Review gate",
+      "body": "A task in Ready for review shows what the agent delivered: its result note, a linked Workspace tab and captures. **Accept** marks it Done. **Send back** returns a note to the task's chat.\n\nWorks when a task can be accepted or returned without opening the chat.",
+      "status": "idea",
+      "stage": "next"
+    },
+    {
+      "id": "brief-to-plan",
+      "title": "Brief to plan",
+      "body": "From a project brief, an agent proposes the stages and tasks of a board, each with the production skill it needs. The owner approves the plan before anything is written.\n\nWorks when a one-page brief becomes a usable board in one approved step.",
+      "status": "idea",
+      "stage": "next"
+    },
+    {
+      "id": "rebrand",
+      "title": "Rebrand to the chosen name",
+      "body": "Product name, icons, window titles, installer identity, storage keys, docs and sample content. About 130 files mention the current name.\n\nBlocked until the name is chosen. Existing installs keep their data only if the storage keys and the `.mrmak/` folder are migrated, not renamed blindly.",
+      "status": "idea",
+      "stage": "later"
+    },
+    {
+      "id": "pipeline-run",
+      "title": "Pipeline run",
+      "body": "An orchestrator moves a project through its stages, starting task chats and stopping at each review gate for approval. Depends on the review gate and brief to plan.",
+      "status": "idea",
+      "stage": "later"
+    },
+    {
+      "id": "other-agents",
+      "title": "Task chats for other agents",
+      "body": "Antigravity, OpenCode and Kimi cannot receive a first message at launch, so a task chat is limited to Claude Code and Codex. Needs another way to deliver the first message. Open question: is it wanted?",
+      "status": "idea",
+      "stage": "later"
+    }
+  ]
+}

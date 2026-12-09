@@ -2,7 +2,7 @@
 // Workspace and Chats in the default browser. No Rust build is needed. Native
 // window features (bringing a window forward, file pickers, drag-out) are absent.
 import { spawn } from 'node:child_process';
-import { readFile, stat } from 'node:fs/promises';
+import { cp, readFile, stat } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,8 @@ const uiDir = path.join(root, 'dist'), stateDir = path.join(repo, '.mrmak');
 const stop = message => { console.error(message); process.exit(1); };
 
 if (!await stat(path.join(uiDir, 'index.html')).catch(() => null)) stop('The app is not built yet. Run: npm run build');
+// The build leaves out public/; the desktop bundle adds these UI assets the same way.
+await cp(path.join(root, 'public', 'assets'), path.join(uiDir, 'assets'), { recursive: true }).catch(() => {});
 // Two services on one folder would overwrite each other's saved chats.
 const running = await readFile(path.join(stateDir, 'runtime.json'), 'utf8').then(JSON.parse).catch(() => null);
 const answers = typeof running?.origin === 'string' && /^http:\/\/127\.0\.0\.1:\d+$/.test(running.origin)
