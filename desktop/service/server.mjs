@@ -15,6 +15,7 @@ import { groupLabel, taskTitle } from './titles.mjs';
 import { taskEffort } from './effort.mjs';
 import { Workspace, localDay, metadataPatch } from './workspace.mjs';
 import { CardDocuments } from './card-documents.mjs';
+import { startBoardTask } from './board-tasks.mjs';
 import { QuickActions } from './quick-actions.mjs';
 import { defaultVoiceStyle, voiceSession } from './voice-profile.mjs';
 import { NativeSettings } from './native-settings.mjs';
@@ -241,6 +242,12 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         const cardDocument = /^\/api\/workspace\/cards\/([^/]+)\/(\d+)$/.exec(url.pathname);
         if (cardDocument && method === 'GET') return json(response, 200, await cards.read(decodeURIComponent(cardDocument[1]), Number(cardDocument[2])));
         if (cardDocument && method === 'PUT') return json(response, 200, await cards.save(decodeURIComponent(cardDocument[1]), Number(cardDocument[2]), data));
+        const boardTask = /^\/api\/workspace\/cards\/([^/]+)\/(\d+)\/tasks\/([^/]+)\/start$/.exec(url.pathname);
+        if (boardTask && method === 'POST') {
+          const result = await startBoardTask({ cards, sessions, id: decodeURIComponent(boardTask[1]), step: Number(boardTask[2]), itemId: decodeURIComponent(boardTask[3]), options: data, bypass: settings.defaultBypass });
+          await integrations.publish('session', { event: 'started', session: result.session }); focus(result.session.id);
+          return json(response, 201, result);
+        }
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
         if (method === 'PATCH' && cardMetadata) return json(response, 200, await workspace.update(decodeURIComponent(cardMetadata[1]), metadataPatch(data)));
         if (method === 'GET' && url.pathname === '/api/projects') {

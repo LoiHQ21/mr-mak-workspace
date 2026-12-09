@@ -1,0 +1,103 @@
+{
+  "format": "mrmak-card",
+  "version": 1,
+  "template": "board",
+  "title": "Mr. Mak 64: first world",
+  "summary": "An example plan that follows one small level from the first concept to a release. Add tasks, move them between stages, or press **Start chat** on a task to hand it to an agent. Replace these tasks with your own when you begin.",
+  "stages": [
+    {
+      "id": "concept",
+      "name": "Concept"
+    },
+    {
+      "id": "pre-production",
+      "name": "Pre-production"
+    },
+    {
+      "id": "production",
+      "name": "Production"
+    },
+    {
+      "id": "integration",
+      "name": "Integration"
+    },
+    {
+      "id": "review",
+      "name": "Review"
+    },
+    {
+      "id": "release",
+      "name": "Release"
+    }
+  ],
+  "items": [
+    {
+      "id": "beanie-silhouette",
+      "title": "Approve the beanie silhouette",
+      "body": "Keep the selected hero alongside the outfit alternatives.",
+      "status": "done",
+      "stage": "concept"
+    },
+    {
+      "id": "level-contract",
+      "title": "Write the level contract",
+      "body": "One level, 100 buttons, five hats and a discoverable secret.",
+      "status": "done",
+      "stage": "concept"
+    },
+    {
+      "id": "layout-ideas",
+      "title": "Combine two layout ideas",
+      "body": "The spiral climb and the village return route are the base references.",
+      "prompt": "Use the game-level-design skill. Turn the two layout references into one reviewable spatial plan before any scene is edited.",
+      "status": "review",
+      "stage": "concept"
+    },
+    {
+      "id": "rig-hero",
+      "title": "Rig the chosen hero",
+      "body": "Start with idle, run and jump. Review feet, silhouette and deformation before export.",
+      "prompt": "Use the blender-game-animation skill. Deliver the editable source and a verified game export.",
+      "status": "idea",
+      "stage": "pre-production"
+    },
+    {
+      "id": "greybox-island",
+      "title": "Greybox the first island",
+      "body": "Run, jump and double jump with a third-person camera. Verify on a real build.",
+      "prompt": "Confirm the engine project folder first. Build one safe island with responsive movement and a clear camera.",
+      "status": "idea",
+      "stage": "pre-production"
+    },
+    {
+      "id": "button-and-hat",
+      "title": "One button, one hat",
+      "body": "Count a pickup once. Earn a hat through a short route. Show readable feedback.",
+      "status": "idea",
+      "stage": "production"
+    },
+    {
+      "id": "readable-threat",
+      "title": "Add a readable threat",
+      "body": "One roaming enemy, a clear hit response and a jump attack.",
+      "prompt": "Use the game-animation-integration skill for the hit response and the game-vfx-workflow skill for its effect.",
+      "status": "idea",
+      "stage": "production"
+    },
+    {
+      "id": "full-route",
+      "title": "Connect the full route",
+      "body": "Use repeatable islands and bridges. Test each gap before dressing it.",
+      "status": "idea",
+      "stage": "integration"
+    },
+    {
+      "id": "hidden-secret",
+      "title": "Hide something worth finding",
+      "body": "Place the secret beneath a landmark and check whether a new player notices it.",
+      "prompt": "Use the gameplay-visual-review skill. Record captures from the actual build as evidence.",
+      "status": "idea",
+      "stage": "review"
+    }
+  ]
+}

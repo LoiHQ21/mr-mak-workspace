@@ -59,6 +59,18 @@ the editor keeps your draft and asks you to review the latest version. Save
 before closing the app. Previous saved contents are kept locally in
 `.mrmak/card-backups/`.
 
+## Run a project on a board
+
+Choose **Board** in **+ New card** to plan a project from the first concept to a
+release. Add tasks under a stage, set their status, and move them with the arrow
+buttons or by dragging. These board changes are saved at once.
+
+Press **Start chat** on a task to hand it to Claude Code or Codex in the project
+folder you choose. The task shows whether its agent is working, waiting for you
+or finished, and **Open chat** brings that chat forward. The agent reports back
+on the board and sets the task to Ready for review; you decide when it is Done.
+Rename or reorder the stages in **Edit**.
+
 The starter's My Dream Game and Creative MCP Connections include editable example
 tabs. Existing custom HTML pages keep their layouts. Phone access can read the
 new cards; their editor is available in the desktop Workspace.

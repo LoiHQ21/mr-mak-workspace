@@ -7,7 +7,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-09-15",
-      "updated": "2026-10-20",
+      "updated": "2026-12-09",
       "folder": "2026-09-15_my-dream-game",
       "steps": [
         {
@@ -17,6 +17,11 @@
         {
           "name": "Editable references",
           "path": "references.card.json",
+          "viewer": "card"
+        },
+        {
+          "name": "Project board",
+          "path": "plan.card.json",
           "viewer": "card"
         }
       ],

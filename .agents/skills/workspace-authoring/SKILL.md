@@ -19,6 +19,14 @@ provides the view, so do not create a second editable HTML copy of the same data
 Preserve existing custom HTML unless conversion was requested. Browser and phone
 previews can read these cards; the desktop Workspace provides editing controls.
 
+A project plan with stages and tasks is a `board` card in the same format. Reuse
+the project's board instead of writing a backlog in HTML. Give every task a
+stable ID and a `stage` from the board's `stages` list. When a chat was started
+for a board task, read that task's notes and prompt as the brief, and report back
+in the board file: set the task's `status` to `review` and add a short result
+note to its `body`. Leave other tasks and the stage list unchanged, and let the
+user mark a task `done`.
+
 Use `workspace/_shared/report.css` and `report.js` in every HTML report, with
 `data-mak-report="document"` on the root element. Use the shared tokens and
 layout instead of inventing another visual theme. Basic cards and media grids

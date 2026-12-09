@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add project boards: a third editable card view with ordered stages, from Concept to Release by default. Add tasks, set their status and move them between stages on the board; each change is saved at once and uses the same conflict checks as the editor. Stages are renamed, reordered, added and removed in Edit.
+- Start a Claude Code or Codex chat from a board task. The chat opens in the chosen project folder, named after the task and grouped under the board, and its first message points the agent to the task in the board file. The task shows its chat as working, waiting, finished or closed, and reopens it from History. Chat links stay in local chat state; board files contain no chat IDs.
+- Add an example project board to My Dream Game.
+
 ## 0.6.2 - 2026-10-29
 
 - Give each report folder its own local origin. Pages of one report can frame and read each other again, so multi-page reports such as a project wiki show their articles. Other reports, the app and the repository grant stay on separate origins, a folder starts each session with empty browser storage, and reports cannot start workers or service workers.

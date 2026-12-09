@@ -32,6 +32,39 @@ Before replacing a saved card, the service keeps the previous contents under
 `.mrmak/card-backups/`, with a receipt identifying the original file. These are
 local recovery copies and are excluded from Git. Use Git for longer history.
 
+## Project boards
+
+A **Board** follows a project from its first brief to a release. Choose **Board**
+in **+ New card**, or switch an existing card's view to Board. It starts with six
+stages for game and 3D work: Concept, Pre-production, Production, Integration,
+Review and Release. Rename, reorder, add or remove stages in **Edit**.
+
+On the board itself, in Preview:
+
+- Type in **Add a task…** under a stage to add a task there.
+- Change a task's status with its menu: To do, In progress, Ready for review, Done.
+- Move a task with the arrow buttons, or drag it onto another stage.
+- Open **Brief** to read a task's notes, prompt and source link.
+
+Each of these changes is saved at once. While a draft from **Edit** is unsaved,
+the board controls wait, so nothing is written behind the editor.
+
+**Start chat** on a task opens a Claude Code or Codex chat for it. Pick the agent
+and the project folder the work happens in, for example your game project; the
+choice of folder is remembered for that board on this computer. The chat is named
+after the task and grouped under the board's title. Its first message points the
+agent to the board file and the task, and asks it to set the task to Ready for
+review with a short result note when the work is ready. A task that was To do
+moves to In progress.
+
+The task then shows its chat: working, waiting for your answer, finished with an
+unread reply, or closed. **Open chat** brings it forward, or reopens it from
+History. The link between a task and its chats is kept with the chats on your
+computer. The board file never contains chat IDs, so it stays safe to share.
+
+Starting a chat uses the default permission setting, like the **+** button. Other
+agents can still work on a board: open them with **New chat** and name the task.
+
 ## Where the content lives
 
 ![The same content in the Research view with the light Workspace theme](assets/editable-cards-research.png)
@@ -94,8 +127,14 @@ Keep the data inside the entity folder:
 Required page fields: `format`, `version`, `template`, `title`, `items`.
 Required entry fields: `id`, `title`. Other fields shown above are optional.
 
-- Templates: `gallery`, `research`.
-- Statuses: `idea`, `in-progress`, `review`, `done`; omit for no status.
+- Templates: `gallery`, `research`, `board`.
+- Statuses: `idea`, `in-progress`, `review`, `done`; omit for no status. A board
+  shows `idea`, and a task without a status, as To do.
+- Stages: a `board` needs a page-level `stages` list of 1 to 12 `{ "id", "name" }`
+  objects, in order. Stage IDs follow the entry ID rules and names allow 80
+  characters. A task names its stage in an optional `stage` field holding a stage
+  ID; a task without one belongs to the first stage. `stages` and `stage` may
+  stay in the file when the view is Gallery or Research.
 - IDs: unique per page, 1–80 letters, numbers, hyphens or underscores, starting
   with a letter or number. Preserve them when editing or reordering entries.
 - Images: PNG, JPEG, WebP or GIF. Paths are relative to the content file and
@@ -106,6 +145,36 @@ Required entry fields: `id`, `title`. Other fields shown above are optional.
   Titles allow 200 characters, introductions 20,000, and notes/prompts 40,000.
 - Unknown versions and fields are rejected so an older editor cannot silently
   discard content it does not understand. Raw HTML in Markdown is not executed.
+
+A board with two tasks:
+
+```json
+{
+  "format": "mrmak-card",
+  "version": 1,
+  "template": "board",
+  "title": "First world",
+  "stages": [
+    { "id": "concept", "name": "Concept" },
+    { "id": "production", "name": "Production" }
+  ],
+  "items": [
+    { "id": "level-contract", "title": "Write the level contract", "status": "done", "stage": "concept" },
+    {
+      "id": "greybox-island",
+      "title": "Greybox the first island",
+      "body": "Run, jump and double jump. Verify on a real build.",
+      "prompt": "Confirm the engine project folder first.",
+      "status": "in-progress",
+      "stage": "production"
+    }
+  ]
+}
+```
+
+An agent working on a board task reports back in the same file: set the task's
+`status` to `review` and add a short result note to its `body`. Leave other
+tasks, IDs and the stage list unchanged unless the user asked for that change.
 
 Before an agent changes a card, reread the current file. Preserve entries and
 fields outside the requested edit, then validate it with the shared validator:

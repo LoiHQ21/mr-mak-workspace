@@ -2,10 +2,12 @@ import { cardSourceUrl, type CardDocument } from '../../desktop/service/card-sch
 import { MarkdownView } from './MarkdownDocument'
 import { ZoomImage } from './ImagePreview'
 import { statusLabels } from '../lib/card-labels'
+import BoardContent, { type BoardActions } from './BoardContent'
 import '../styles/editable-cards.css'
 
-export default function CardContent({ document, baseUrl }: { document: CardDocument; baseUrl: string }) {
+export default function CardContent({ document, baseUrl, board }: { document: CardDocument; baseUrl: string; board?: BoardActions }) {
   const base = new URL(baseUrl, window.location.href).href
+  if (document.template === 'board') return <BoardContent document={document} baseUrl={baseUrl} actions={board} />
   return <article className={`card-content card-template-${document.template}`}>
     <header className="card-document-heading">
       <div className="card-kicker"><span>{document.template === 'gallery' ? 'Gallery' : 'Research'}</span><span>{document.items.length} {document.items.length === 1 ? 'entry' : 'entries'}</span></div>

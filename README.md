@@ -148,6 +148,11 @@ the optional Live voice coordinator still uses OpenAI API billing.
   use the arrow buttons. Preview and save without asking an agent. Agents work
   with the same local content files, and the editor checks for conflicting edits.
   Existing HTML reports keep their own layouts. [How editable cards work](docs/editable-cards.md).
+- **A board for the whole project.** Choose **Board** for stages from Concept to
+  Release. Add and move tasks on the board, then press **Start chat** on a task
+  to hand it to Claude Code or Codex in your project folder. Each task shows
+  whether its agent is working, waiting for you or finished.
+  [How project boards work](docs/editable-cards.md#project-boards).
 - **Your files, close at hand.** Browse a folder tree with Main folders or All
   files, jump to `inbox`, `projects`, `workspace`, `knowledge` and `processes`,
   and open any folder in Windows Explorer, macOS Finder or your file manager.

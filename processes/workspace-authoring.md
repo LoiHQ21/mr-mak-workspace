@@ -9,6 +9,9 @@
    [the editable card format](../docs/editable-cards.md). Store content in a
    `.card.json` file and register `viewer: "card"`. Preserve stable entry IDs and
    validate before saving. Keep custom HTML when a task needs its own layout.
+   A project plan is a `board` card: stages in order, one task per entry. Report
+   the result of a board task in its entry and set it to `review`; the user
+   decides when it is `done`.
 4. Add the shared report CSS and script; use `data-mak-report="document"`.
    Markdown requires no HTML wrapper and opens in the formatted document view.
 5. Make every image clickable and downloadable. Videos need native controls.
