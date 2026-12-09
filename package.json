@@ -11,6 +11,7 @@
     "lint": "eslint src",
     "preview": "vite preview",
     "desktop:service": "node desktop/service/main.mjs",
+    "desktop:browser": "npm run build && node scripts/open-in-browser.mjs",
     "desktop:prepare": "node desktop/prepare.mjs",
     "desktop:build": "tauri build",
     "desktop:build:appimage": "NO_STRIP=1 tauri build --bundles appimage",

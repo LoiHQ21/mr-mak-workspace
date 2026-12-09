@@ -180,6 +180,23 @@ powershell -ExecutionPolicy Bypass -File .\Setup.ps1 -Mode Desktop
 On macOS and Linux, `./setup.sh check` and `./setup.sh desktop` do the same
 (see [macOS](#macos)).
 
+To try a source change without the Rust toolchain, run the app as a browser
+preview. It needs Node.js only:
+
+```sh
+npm ci
+npm run desktop:browser
+```
+
+This builds the interface, starts the local service for this folder and opens
+Workspace and Chats as two tabs in your default browser. Each link carries a
+private access key for that run, so open the whole link and do not share it. The
+key is kept in memory: refreshing a tab signs it out with "Open Mr. Mak from its
+desktop launcher". Press Enter in the terminal to open fresh tabs, and Ctrl+C to
+stop. Native window features are absent: a started chat does not bring the Chats
+tab forward, and file pickers and drag-out do not work. Quit the desktop app
+first if it is open on the same folder.
+
 Check only reports prerequisites. Desktop installs project dependencies and
 builds an installer in `src-tauri/target/release/bundle/nsis`. It does not install
 or restart the app for you. An agent should prepare updates, then ask before
