@@ -26,7 +26,7 @@
     {
       "id": "projects-overview",
       "title": "Projects overview",
-      "body": "One tile per game: title, status, genre, platform, description and its folder. A project is added with the existing folder picker. Design under discussion; see the **Decisions** tab.",
+      "body": "A separate Projects page with one tile per game, and a project page with its details, status with reasons and history, and the GDD as a section. Design in the **Projects design** tab; waiting for the owner's go-ahead.",
       "status": "in-progress",
       "stage": "now"
     },

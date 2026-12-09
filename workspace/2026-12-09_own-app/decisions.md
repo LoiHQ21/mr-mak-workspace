@@ -4,6 +4,20 @@ A record of what was asked, which options were on the table, what was chosen and
 why. Newest session first. Add to this file in the same session as the
 discussion; do not rewrite earlier entries, add a dated correction instead.
 
+## 2026-12-09 (continued): Projects design answers
+
+| Question | Owner's answer |
+| --- | --- |
+| The GDD | A section of the project page |
+| Statuses | Idea, Developing, Pending, Released, Archived are right. Pending can mean anything: lost interest, stuck somewhere, gameplay not fun |
+| Platform | Pick several from a list |
+| Where the overview sits | A separate page |
+| Where the details are stored | A small file inside the project's folder |
+| What hurts most today | A prototype turns out not to be fun and needs archiving, with no way to do it or to record why. The GDD goes stale and inconsistent. Working between ChatGPT and Claude |
+
+The full proposal built from these answers is in the **Projects design** tab.
+It is not built yet. Open points are listed at its end.
+
 ## 2026-12-09 (continued): a board of all projects
 
 ### Correction

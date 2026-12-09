@@ -16,6 +16,10 @@
           "viewer": "card"
         },
         {
+          "name": "Projects design",
+          "path": "projects-design.md"
+        },
+        {
           "name": "How the board works",
           "path": "project-board.md"
         },
