@@ -24,6 +24,13 @@
   ],
   "items": [
     {
+      "id": "projects-overview",
+      "title": "Projects overview",
+      "body": "One tile per game: title, status, genre, platform, description and its folder. A project is added with the existing folder picker. Design under discussion; see the **Decisions** tab.",
+      "status": "in-progress",
+      "stage": "now"
+    },
+    {
       "id": "project-board",
       "title": "Project board with a chat per task",
       "body": "A third card view with stages and tasks. A task starts a Claude Code or Codex chat in a chosen project folder and shows that chat's state. See the **How the board works** tab.",
@@ -47,16 +54,16 @@
     {
       "id": "review-gate",
       "title": "Review gate",
-      "body": "A task in Ready for review shows what the agent delivered: its result note, a linked Workspace tab and captures. **Accept** marks it Done. **Send back** returns a note to the task's chat.\n\nWorks when a task can be accepted or returned without opening the chat.",
+      "body": "A task in Ready for review shows what the agent delivered: its result note, a linked Workspace tab and captures. **Accept** marks it Done. **Send back** returns a note to the task's chat.\n\nWorks when a task can be accepted or returned without opening the chat.\n\nOn hold since 2026-12-09: it builds on the task board, and the direction changed to an overview of all projects.",
       "status": "idea",
-      "stage": "next"
+      "stage": "later"
     },
     {
       "id": "brief-to-plan",
       "title": "Brief to plan",
-      "body": "From a project brief, an agent proposes the stages and tasks of a board, each with the production skill it needs. The owner approves the plan before anything is written.\n\nWorks when a one-page brief becomes a usable board in one approved step.",
+      "body": "From a project brief, an agent proposes the stages and tasks of a board, each with the production skill it needs. The owner approves the plan before anything is written.\n\nWorks when a one-page brief becomes a usable board in one approved step.\n\nOn hold since 2026-12-09: it builds on the task board, and the direction changed to an overview of all projects.",
       "status": "idea",
-      "stage": "next"
+      "stage": "later"
     },
     {
       "id": "rebrand",

@@ -1,8 +1,9 @@
 # Own app: a project control desk for game and 3D work
 
-Outcome: turn this repository into the owner's own Windows desktop product, where
-one game or 3D project is run from its first brief to a release: planned on a
-board, worked on by agent chats and reviewed in the Workspace.
+Outcome: turn this repository into the owner's own Windows desktop product: an
+overview of all their game projects, each in its own folder, and a better path
+for each game from the first idea through the game design document to
+implementation with agents.
 
 ## Decisions
 

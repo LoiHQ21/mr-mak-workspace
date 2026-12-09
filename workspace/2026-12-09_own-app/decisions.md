@@ -4,7 +4,43 @@ A record of what was asked, which options were on the table, what was chosen and
 why. Newest session first. Add to this file in the same session as the
 discussion; do not rewrite earlier entries, add a dated correction instead.
 
-## 2026-12-09: starting the fork
+## 2026-12-09 (continued): a board of all projects
+
+### Correction
+
+The owner meant **a board of all their projects**, where each project is one
+tile. What was built is a board of tasks inside one project. It was built on that
+misunderstanding.
+
+Decision: leave the task board as it is and stop working on it. The roadmap items
+that built on it (Review gate, Brief to plan) are on hold.
+
+### The owner's answers
+
+| Question | Answer |
+| --- | --- |
+| What counts as a project | One game is one project |
+| Phases | None today. The workflow is: ideation (ChatGPT or Claude), then a game design document (GDD) written with ChatGPT, then implementation and iteration with Claude. The owner thinks this workflow can be improved |
+| What the overview shows for each project | Title, genre, description, platform and status (for example developing, pending, archived) |
+| Where a project lives | Each project is its own folder, chosen with the existing folder picker |
+| The task board already built | Leave as is |
+
+### Proposal under discussion (not decided)
+
+- A Projects overview with one tile per game: title, status, genre, platform,
+  description, folder.
+- **Add project** uses the existing folder picker, then asks for the details.
+- A project's page shows its details, its GDD if there is one, its chats in that
+  folder, and a button to start a chat there.
+- Open design questions: the list of statuses, whether platform is a fixed list,
+  where the overview sits in the app, and whether the details are stored in a
+  small file inside the project folder or only in the app.
+- Workflow ideas: keep the GDD as a file in the project folder so every agent
+  reads the same version; write it inside the app (Codex uses the ChatGPT
+  account, so no copying between tools); keep it current as implementation
+  changes the design.
+
+
 
 ### The request
 
