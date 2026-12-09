@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { WorkspaceEntity } from './types'
 import { useWorkspace, archiveCutoff } from './lib/workspace'
-import { parseHash, entityHash, resolveStep, type Route } from './lib/route'
+import { parseHash, parseProjectsHash, entityHash, resolveStep, type ProjectsRoute, type Route } from './lib/route'
 import MakLogo from './components/MakLogo'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
@@ -13,6 +13,8 @@ import { contentUrl, isDesktop } from './desktop/client'
 const Compare3D = lazy(() => import('./components/Compare3D'))
 const ReportViewer = lazy(() => import('./components/ReportViewer'))
 const EditableCard = lazy(() => import('./components/EditableCard'))
+const ProjectsPage = lazy(() => import('./projects/ProjectsPage'))
+const ProjectPage = lazy(() => import('./projects/ProjectPage'))
 
 // Freshly-touched work always burns at the top: sort by `updated` (falls back
 // to `created`), regardless of status — a report Mak just edited must not sink
@@ -25,6 +27,8 @@ const byFreshness = (a: WorkspaceEntity, b: WorkspaceEntity) =>
 export default function App() {
   const { workspace, offline, lastSync, reload } = useWorkspace()
   const [route, setRoute] = useState<Route>(parseHash)
+  // Projects live in the desktop app only: they read folders on this computer.
+  const [projectsRoute, setProjectsRoute] = useState<ProjectsRoute | null>(() => isDesktop ? parseProjectsHash() : null)
   const [query, setQuery] = useState('')
   const [showArchived, setShowArchived] = useState(false)
   const [collapsed, setCollapsed] = useState(
@@ -37,7 +41,7 @@ export default function App() {
   }, [collapsed])
 
   const entities = workspace?.entities ?? []
-  const entity = entities.find(e => e.id === route.id) ?? null
+  const entity = projectsRoute ? null : entities.find(e => e.id === route.id) ?? null
 
   const stepIndex = entity
     ? resolveStep(entity.steps.length, route.step, entity.defaultStep)
@@ -47,7 +51,7 @@ export default function App() {
 
   // Hash → state: entity links navigate natively; this also covers back/forward.
   useEffect(() => {
-    const onHash = () => { setRoute(parseHash()); if (isDesktop) setCollapsed(true) }
+    const onHash = () => { setRoute(parseHash()); if (isDesktop) { setProjectsRoute(parseProjectsHash()); setCollapsed(true) } }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -72,12 +76,15 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = entity ? `Mr. Mak — ${entity.title}` : 'Mr. Mak — Workspace'
-  }, [entity])
+    // A project page names itself once its project has loaded.
+    if (projectsRoute?.page === 'project') return
+    document.title = projectsRoute ? 'Mr. Mak — Projects' : entity ? `Mr. Mak — ${entity.title}` : 'Mr. Mak — Workspace'
+  }, [entity, projectsRoute])
 
   const goHome = useCallback(() => {
     history.pushState(null, '', window.location.pathname + window.location.search)
     setRoute({ id: null, step: -1 })
+    setProjectsRoute(null)
   }, [])
 
   const selectStep = useCallback((id: string, index: number) => {
@@ -159,14 +166,17 @@ export default function App() {
           stepIndex={stepIndex}
           onStep={selectStep}
           onHome={goHome}
+          section={projectsRoute ? 'projects' : 'workspace'}
           // A compare3d step's "report" is a JSON manifest — opening it raw in a
           // tab helps nobody, so the external link is hidden for those.
           reportUrl={step?.viewer === 'compare3d' || step?.viewer === 'card' ? null : reportUrl}
         />
 
         <div className="content">
-          <ReportBoundary key={reportUrl || 'home'} onHome={goHome}>
-          {entity && reportUrl && step?.viewer === 'card' ? (
+          <ReportBoundary key={projectsRoute ? 'projects' : reportUrl || 'home'} onHome={goHome}>
+          {projectsRoute ? (
+            <Suspense fallback={<div className="report-loading">Opening projects…</div>}>{projectsRoute.page === 'project' ? <ProjectPage key={projectsRoute.id} id={projectsRoute.id} /> : <ProjectsPage />}</Suspense>
+          ) : entity && reportUrl && step?.viewer === 'card' ? (
             <Suspense fallback={<div className="report-loading">Opening card…</div>}><EditableCard key={`${entity.id}:${stepIndex}`} url={reportUrl} entityId={entity.id} step={stepIndex} /></Suspense>
           ) : entity && reportUrl && step?.viewer === 'compare3d' ? (
             <Suspense fallback={<div className="boot"><MakLogo size={56} animated={false} /></div>}><Compare3D

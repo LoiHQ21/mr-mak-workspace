@@ -16,6 +16,7 @@ import { taskEffort } from './effort.mjs';
 import { Workspace, localDay, metadataPatch } from './workspace.mjs';
 import { CardDocuments } from './card-documents.mjs';
 import { startBoardTask } from './board-tasks.mjs';
+import { GameProjects } from './game-projects.mjs';
 import { QuickActions } from './quick-actions.mjs';
 import { defaultVoiceStyle, voiceSession } from './voice-profile.mjs';
 import { NativeSettings } from './native-settings.mjs';
@@ -92,6 +93,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const registry = async () => readJson(path.join(repo, 'workspace', 'workspace.json'), { entities: [] });
   const workspace = new Workspace(repo, () => broadcast('workspace-changed', {}));
   const cards = new CardDocuments(workspace);
+  const games = new GameProjects({ repo, stateDir, files, changed: () => broadcast('projects-changed', {}) });
   const history = query => sessions.list().filter(item => !query || `${item.name} ${item.agent} ${item.cwd} ${item.preview || ''}`.normalize('NFC').toLowerCase().includes(query.normalize('NFC').toLowerCase())).sort((a, b) => Number(b.pinned) - Number(a.pinned) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
   const closeChat = async id => {
     await sessions.remove(id);
@@ -224,7 +226,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         }
         if (method === 'GET' && url.pathname === '/api/dictation') return json(response, 200, await dictation.status());
         if (method === 'POST' && url.pathname === '/api/transcribe') return json(response, 200, await dictation.transcribe(request, 'desktop', () => !closing));
-        const data = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(method) ? await body(request, url.pathname === '/api/files/markdown' ? 12 * 1024 * 1024 : url.pathname.startsWith('/api/workspace/cards') ? 2 * 1024 * 1024 : 256 * 1024) : {};
+        const data = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(method) ? await body(request, url.pathname === '/api/files/markdown' ? 12 * 1024 * 1024 : url.pathname.startsWith('/api/workspace/cards') ? 2 * 1024 * 1024 : /^\/api\/game-projects\/[^/]+\/gdd$/.test(url.pathname) ? 3 * 1024 * 1024 : 256 * 1024) : {};
         if (method === 'POST' && url.pathname === '/api/dictation') return json(response, 200, await chooseDictation(data.provider));
         if (method === 'GET' && url.pathname === '/api/mobile') return json(response, 200, mobile.status());
         if (method === 'GET' && url.pathname === '/api/mobile/check') return json(response, 200, await mobile.transport.probe());
@@ -250,6 +252,19 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         }
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
         if (method === 'PATCH' && cardMetadata) return json(response, 200, await workspace.update(decodeURIComponent(cardMetadata[1]), metadataPatch(data)));
+        if (method === 'GET' && url.pathname === '/api/game-projects') return json(response, 200, await games.list());
+        if (method === 'GET' && url.pathname === '/api/game-projects/probe') return json(response, 200, await games.probe(url.searchParams.get('folder')));
+        if (method === 'POST' && url.pathname === '/api/game-projects') return json(response, 201, await games.add(data));
+        const gameRoute = /^\/api\/game-projects\/([a-zA-Z0-9-]{1,40})(?:\/(status|locate|gdd))?$/.exec(url.pathname);
+        if (gameRoute) {
+          const [, id, action] = gameRoute;
+          if (method === 'GET' && !action) return json(response, 200, await games.get(id));
+          if (method === 'PATCH' && !action) return json(response, 200, await games.update(id, data));
+          if (method === 'DELETE' && !action) return json(response, 200, await games.remove(id));
+          if (method === 'POST' && action === 'status') return json(response, 200, await games.setStatus(id, data));
+          if (method === 'POST' && action === 'locate') return json(response, 200, await games.locate(id, data));
+          if (method === 'POST' && action === 'gdd') return json(response, 200, await games.gdd(id, data));
+        }
         if (method === 'GET' && url.pathname === '/api/projects') {
           const matches = await projects.detect(url.searchParams.get('path') || repo);
           return json(response, 200, { matches, adapters: projects.adapters.map(item => ({ id: item.id, label: item.label })) });
@@ -492,11 +507,11 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   try { watcher = watch(path.join(repo, 'workspace', 'workspace.json'), () => broadcast('workspace-changed', {})); watcher.on('error', () => {}); } catch { /* Registry may be created after first setup. */ }
   const restoreTimer = restoreSessions ? setTimeout(() => sessions.restore().catch(error => sessions.emit('service-error', error)), 100) : null;
   return {
-    origin, contentOrigin: files.origin, token, sessions, coordinator, quick, workspace, cards, files, projects, knowledge, integrations, mobile,
+    origin, contentOrigin: files.origin, token, sessions, coordinator, quick, workspace, cards, games, files, projects, knowledge, integrations, mobile,
     urls: { workspace: `${origin}/?desktop=1&surface=workspace&token=${token}`, chats: `${origin}/?desktop=1&surface=chats&token=${token}` },
       nativeMessage: event => nativeSettings.receive(event),
       async close() {
-        if (closing) return; closing = true; mcp.close(); nativeSettings.close(); await files.writes.catch(() => {});
+        if (closing) return; closing = true; mcp.close(); nativeSettings.close(); await files.writes.catch(() => {}); await games.writes;
       watcher?.close(); clearTimeout(restoreTimer); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
       dictation.close(); await mobile.close();
       for (const ws of wss.clients) ws.terminate();

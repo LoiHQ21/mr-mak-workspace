@@ -1072,3 +1072,9 @@ button:focus-visible {
   background: var(--green-dim);
   color: var(--green);
 }
+
+/* Desktop: switch between the Workspace cards and the Projects page. */
+.section-switch { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.section-switch .crumb-link { margin-left: 0; text-decoration: none; }
+.section-switch .crumb-link:first-child { margin-left: -6px; }
+.section-switch .crumb-link[aria-current="page"] { color: var(--text); background: var(--surface-2); }

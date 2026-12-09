@@ -10,15 +10,27 @@ interface TopbarProps {
   onStep: (id: string, index: number) => void
   onHome: () => void
   reportUrl: string | null
+  section?: 'workspace' | 'projects'
 }
 
-export default function Topbar({ entity, stepIndex, onStep, onHome, reportUrl }: TopbarProps) {
+export default function Topbar({ entity, stepIndex, onStep, onHome, reportUrl, section = 'workspace' }: TopbarProps) {
   return (
     <div className="topbar">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <button className="crumb-link" onClick={onHome}>
-          Workspace
-        </button>
+        {isDesktop ? (
+          <div className="section-switch" role="group" aria-label="Section">
+            <button className="crumb-link" aria-current={section === 'workspace' ? 'page' : undefined} onClick={onHome}>
+              Workspace
+            </button>
+            <a className="crumb-link" href="#/projects" aria-current={section === 'projects' ? 'page' : undefined}>
+              Projects
+            </a>
+          </div>
+        ) : (
+          <button className="crumb-link" onClick={onHome}>
+            Workspace
+          </button>
+        )}
         {entity && (
           <>
             <span className="crumb-sep">/</span>
@@ -27,7 +39,7 @@ export default function Topbar({ entity, stepIndex, onStep, onHome, reportUrl }:
           </>
         )}
         {!isDesktop && <BrowserSettings />}
-        {isDesktop && <NewCard />}
+        {isDesktop && section === 'workspace' && <NewCard />}
       </nav>
 
       {entity && (

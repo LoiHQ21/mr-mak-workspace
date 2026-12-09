@@ -75,6 +75,20 @@ The starter's My Dream Game and Creative MCP Connections include editable exampl
 tabs. Existing custom HTML pages keep their layouts. Phone access can read the
 new cards; their editor is available in the desktop Workspace.
 
+## Keep track of your games
+
+Choose **Projects** at the top left of the desktop Workspace. **+ Add project**
+takes a game's folder and writes its title, genres, platforms, description and
+status to `game.json` in that folder. A folder that already has one is added as
+it is.
+
+Open a project to change its status. Pending and Archived ask for a reason, and
+Archived also asks what you learned; every change stays in the project's
+history. The **GDD** section shows `GDD.md` from the project folder: start one
+from the template, import one written elsewhere, or edit it here. If an agent
+changes the GDD while you are editing, your draft is kept and the save waits for
+you.
+
 ## Files and previews
 
 **Files** shows the actual project folders. Main folders is a focused view;

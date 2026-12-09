@@ -25,10 +25,24 @@
   "items": [
     {
       "id": "projects-overview",
-      "title": "Projects overview",
-      "body": "A separate Projects page with one tile per game, and a project page with its details, status with reasons and history, and the GDD as a section. Design in the **Projects design** tab; waiting for the owner's go-ahead.",
-      "status": "in-progress",
+      "title": "Projects, step 1: page, status and GDD",
+      "body": "Built on 2026-12-09 and waiting for the owner to try it on Windows: a **Projects** page with one tile per game folder, Add project, details in `game.json`, status with reasons, notes, lessons and history, and a GDD section for `GDD.md` with template, import, preview and edit. How it works: `docs/projects.md`. Design in the **Projects design** tab.\n\nWorks when the owner can add their real game folders, archive a prototype with its reason, and keep a GDD on the project page.",
+      "status": "review",
       "stage": "now"
+    },
+    {
+      "id": "projects-workflow",
+      "title": "Projects, step 2: guided chats and a current GDD",
+      "body": "On a project page: the chats working in its folder, and three ways to start one (**Brainstorm**, **Write the GDD**, **Build from the GDD**) with Claude Code or Codex. A warning when the game's files changed after the GDD, and **Update GDD**, a chat that proposes GDD changes for approval and adds a Change log line.\n\nStarts after step 1 is confirmed.",
+      "status": "idea",
+      "stage": "next"
+    },
+    {
+      "id": "projects-lessons",
+      "title": "Lessons from archived projects",
+      "body": "Collect the **What did you learn?** answers of all archived projects into one list on the Projects page. Agreed on 2026-12-09 as a later addition; the answers are already stored in each `game.json`.",
+      "status": "idea",
+      "stage": "later"
     },
     {
       "id": "project-board",

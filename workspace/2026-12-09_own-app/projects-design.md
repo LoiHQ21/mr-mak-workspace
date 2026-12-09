@@ -1,7 +1,9 @@
 # Projects: design
 
-Status: **proposal, not built.** Agreed points come from the owner's answers on
-2026-12-09; points marked *proposed* still need the owner's confirmation.
+Status: **step 1 built on 2026-12-09, waiting for the owner to try it; step 2
+not started.** Every point below was agreed on 2026-12-09. How the built part
+works: `docs/projects.md`. Decisions made while building are in the
+**Decisions** tab.
 
 ## The problem it solves
 
@@ -30,6 +32,8 @@ implementation with agents. Three things go wrong today:
 | Where the details are stored | A small file inside the project's folder |
 | The GDD | A section of the project page |
 | The task board built earlier | Left as is, not part of this |
+| Genre | Free-text tags; a tag used before can be picked again |
+| Reasons, **What did you learn?**, file names, order of work | As proposed below |
 
 ## The Projects page
 
@@ -49,12 +53,12 @@ implementation with agents. Three things go wrong today:
 
 - One tile per project: title, status, genre, platforms, description, and when
   the GDD was last updated. A Pending or Archived tile also shows its reason.
-- Filter by status. *Proposed:* Archived is hidden under **All** and shown with
+- Filter by status. Archived is hidden under **All** and shown with
   its own filter, as archived Workspace cards are today.
 - **Add project:** choose the folder with the existing picker, then enter the
   details. If the folder already has a project file, its details are read from
   it instead.
-- *Proposed:* if a folder is moved or deleted, its tile says so and offers
+- If a folder is moved or deleted, its tile says so and offers
   **Locate folder** or **Remove from list**. Removing never deletes files.
 
 ## The project page
@@ -85,14 +89,14 @@ implementation with agents. Three things go wrong today:
 
 - **Edit details** changes title, genre, platforms and description.
 - Changing the status to **Pending** or **Archived** asks for a reason and an
-  optional note. *Proposed* reasons:
+  optional note. Reasons:
   - Pending: Lost interest, Stuck, Not fun yet, Waiting on something, Other.
   - Archived: Not fun, Lost interest, Too big, Replaced by another project,
     Finished, Other.
 - Archived projects can be restored. Archiving never deletes the folder.
-- *Proposed:* Archived asks one more optional question, **What did you learn?**,
+- Archived asks one more optional question, **What did you learn?**,
   so the reason a prototype failed is not lost. Lessons from all archived
-  projects can be shown together on the Projects page.
+  projects can be shown together on the Projects page later (not in step 1).
 - Every status change is kept in the project's **History** with its date,
   reason and note.
 
@@ -103,7 +107,7 @@ implementation with agents. Three things go wrong today:
 - **Import** takes a GDD written elsewhere, such as in ChatGPT, pasted as text
   or chosen as a file. It becomes the project's GDD file.
 - A new project's GDD starts from a template with fixed sections, so every
-  game's GDD has the same shape. *Proposed* sections: Pitch, Core loop,
+  game's GDD has the same shape. Sections: Pitch, Core loop,
   Controls, Art direction, Scope of the first playable, Platforms, Open
   questions, Change log.
 - **Staying current.** The page warns when files in the project folder changed
@@ -127,7 +131,7 @@ implementation with agents. Three things go wrong today:
 
 ## Files
 
-*Proposed* names, in the root of each project folder:
+Names, in the root of each project folder:
 
 | File | Contents |
 | --- | --- |
@@ -137,9 +141,9 @@ implementation with agents. Three things go wrong today:
 The list of which folders are projects is kept on the computer, not in the
 Workspace repository, because folder paths differ between computers.
 
-## Proposed order of work
+## Order of work
 
-1. **Projects page and project page:** add a project, its details file, the
+1. **Built.** **Projects page and project page:** add a project, its details file, the
    status with reasons and history, the GDD section with view, edit, import
    and template.
 2. **Workflow:** chats in this folder, the three guided chats, the GDD
@@ -147,7 +151,6 @@ Workspace repository, because folder paths differ between computers.
 
 ## Open questions
 
-- The reason lists for Pending and Archived.
-- The file names `game.json` and `GDD.md`.
-- Whether genre is free text or a list.
-- Whether **What did you learn?** is wanted.
+None for step 1. All four earlier questions were answered on 2026-12-09:
+the reason lists, the file names and **What did you learn?** as proposed, and
+genre as free-text tags.

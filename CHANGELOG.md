@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Projects, a desktop page with one tile per game folder: title, genre tags, platforms, description, status and when the GDD was last updated, with filters by status. Details are stored in `game.json` in each game's folder; the list of folders stays on this computer.
+- Pending and Archived need a reason, Other needs a note, and archiving asks what you learned. Every status change is kept in the project's history.
+- Each project page has a GDD section for `GDD.md` in the game folder: start from a template, import a pasted or chosen Markdown file (the replaced version is backed up), preview and edit. A draft is never overwritten by, or saved over, an agent's change on disk.
 - Add project boards: a third editable card view with ordered stages, from Concept to Release by default. Add tasks, set their status and move them between stages on the board; each change is saved at once and uses the same conflict checks as the editor. Stages are renamed, reordered, added and removed in Edit.
 - Start a Claude Code or Codex chat from a board task. The chat opens in the chosen project folder, named after the task and grouped under the board, and its first message points the agent to the task in the board file. The task shows its chat as working, waiting, finished or closed, and reopens it from History. Chat links stay in local chat state; board files contain no chat IDs.
 - Add an example project board to My Dream Game.

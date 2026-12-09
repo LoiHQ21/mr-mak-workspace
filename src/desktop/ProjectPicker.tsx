@@ -12,12 +12,12 @@ const sourceLabel = (project: RecentProject) => project.sources.includes('worksp
 
 // Recent folders from Claude Code, Codex and earlier Mr. Mak chats, pinned favorites
 // first. The folder field stays editable.
-export default function ProjectPicker({ cwd, choose }: { cwd: string; choose: (path: string) => void }) {
+export default function ProjectPicker({ cwd, choose, hideWorkspace = false }: { cwd: string; choose: (path: string) => void; hideWorkspace?: boolean }) {
   const [projects, setProjects] = useState<RecentProject[] | null>(null)
   const [query, setQuery] = useState('')
   useEffect(() => { let alive = true; api<RecentProject[]>('/recent-projects').then(value => { if (alive) setProjects(value) }).catch(() => { if (alive) setProjects([]) }); return () => { alive = false } }, [])
   const pin = (project: RecentProject) => api<RecentProject[]>('/recent-projects/pin', { path: project.path, pinned: !project.pinned }).then(setProjects).catch(reportError)
-  const shown = (projects || []).filter(item => `${item.name} ${item.path}`.toLowerCase().includes(query.trim().toLowerCase()))
+  const shown = (projects || []).filter(item => !(hideWorkspace && item.sources.includes('workspace')) && `${item.name} ${item.path}`.toLowerCase().includes(query.trim().toLowerCase()))
   return <div className="desk-field project-field">
     <span className="project-field-heading">Project <small>Synced with Claude Code, Codex and your chats</small></span>
     {(projects?.length || 0) > 6 && <div className="project-search"><Icon name="search" size={14} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a project…" aria-label="Find a project" /></div>}

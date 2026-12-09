@@ -153,6 +153,12 @@ the optional Live voice coordinator still uses OpenAI API billing.
   to hand it to Claude Code or Codex in your project folder. Each task shows
   whether its agent is working, waiting for you or finished.
   [How project boards work](docs/editable-cards.md#project-boards).
+- **All your games on one page.** Open **Projects** at the top left of the
+  desktop Workspace for a tile per game: title, genres, platforms, description
+  and status. Pending and archived projects keep their reason, and archiving asks
+  what you learned. Each project's page holds its GDD, started from a template or
+  imported from another chat. Details and the GDD stay in the game's own folder.
+  [How Projects work](docs/projects.md).
 - **Your files, close at hand.** Browse a folder tree with Main folders or All
   files, jump to `inbox`, `projects`, `workspace`, `knowledge` and `processes`,
   and open any folder in Windows Explorer, macOS Finder or your file manager.

@@ -4,6 +4,50 @@ A record of what was asked, which options were on the table, what was chosen and
 why. Newest session first. Add to this file in the same session as the
 discussion; do not rewrite earlier entries, add a dated correction instead.
 
+## 2026-12-09 (continued): Projects step 1 built
+
+### The owner's answers to the open questions
+
+| Question | Answer |
+| --- | --- |
+| Reason lists for Pending and Archived | OK as proposed |
+| **What did you learn?** when archiving | Yes. The answers can be compiled into a list later |
+| Genre | Free text, as tags: once a tag exists it can be picked again |
+| File names `game.json` and `GDD.md` | OK |
+| Order of work (step 1, then step 2) | OK |
+
+### What was built (step 1)
+
+- **Projects** in the top-left switch of the desktop Workspace (**Workspace |
+  Projects**), at `#/projects`. One tile per game; filters by status; **All**
+  hides archived projects.
+- **Add project** uses the existing recent-folders picker or a typed path. A
+  folder with a `game.json` is added as it is; otherwise the details are asked
+  and written there.
+- The project page: details, **Open folder**, **Change status**, **Edit
+  details**, the GDD section and the history.
+- User guide and file format: `docs/projects.md`.
+
+### Decisions made while building
+
+| Decision | Why |
+| --- | --- |
+| The list of project folders is stored on the computer (`.mrmak/game-projects.json`), not in `game.json` or the repository | Folder paths differ between computers; `game.json` and `GDD.md` travel with the folder |
+| An existing `game.json` is never rewritten when a folder is added, and an unreadable one is shown as **Cannot read**, never repaired automatically | The file may come from another computer or an agent |
+| Every save checks the file did not change since it was read, and is refused if it did | Agents edit the same files; no edit is silently lost |
+| The GDD section has its own editor instead of reusing the Workspace Markdown document | It must follow agents' changes on disk while no draft is open, and keep a draft when the file changes underneath it |
+| Importing over an existing GDD keeps a backup in `.mrmak/markdown-backups` | A pasted GDD can replace a long document by mistake |
+| The drive root, the home folder and the Workspace cannot be projects | A project's files are written into its folder |
+| Removing a project only takes it off the list | Folders and files are never deleted from the app |
+| Up to 8 genres per project, platforms from a fixed list of 10 | Keeps tiles readable; the list covers the usual targets |
+| Projects is desktop-only for now; the phone view does not show it | It reads folders on the computer |
+
+### Not part of step 1
+
+- The list of lessons from archived projects (a roadmap item in **Later**).
+- Step 2: chats in the folder, the three guided chats, the staleness warning and
+  **Update GDD** (a roadmap item in **Next**).
+
 ## 2026-12-09 (continued): Projects design answers
 
 | Question | Owner's answer |
@@ -17,6 +61,8 @@ discussion; do not rewrite earlier entries, add a dated correction instead.
 
 The full proposal built from these answers is in the **Projects design** tab.
 It is not built yet. Open points are listed at its end.
+(Correction, later the same day: the open points were answered and step 1 was
+built; see the entry above.)
 
 ## 2026-12-09 (continued): a board of all projects
 

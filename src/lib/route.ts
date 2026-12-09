@@ -27,3 +27,13 @@ export function resolveStep(count: number, requested: number, preferred?: number
     typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < count
   return valid(requested) ? requested : valid(preferred) ? preferred : count - 1
 }
+
+// #/projects is the list of game projects; #/projects/<id> is one project.
+// No Workspace card uses the id "projects", so the two never collide.
+export type ProjectsRoute = { page: 'list' } | { page: 'project'; id: string }
+
+export function parseProjectsHash(): ProjectsRoute | null {
+  const [section, id] = window.location.hash.replace(/^#\/?/, '').split('/')
+  if (section !== 'projects') return null
+  return id ? { page: 'project', id: decodeURIComponent(id) } : { page: 'list' }
+}
